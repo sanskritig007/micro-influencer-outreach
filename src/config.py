@@ -17,6 +17,16 @@ load_dotenv(dotenv_path=ENV_PATH)
 YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "").strip()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 
+# Fallback to Streamlit Cloud secrets when no .env / environment variable is present
+if not YOUTUBE_API_KEY or not GEMINI_API_KEY:
+    try:
+        import streamlit as st
+
+        YOUTUBE_API_KEY = YOUTUBE_API_KEY or str(st.secrets.get("YOUTUBE_API_KEY", "")).strip()
+        GEMINI_API_KEY = GEMINI_API_KEY or str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+    except Exception:
+        pass
+
 # Influencer Filtering Thresholds
 TARGET_NICHE = os.getenv("TARGET_NICHE", "Tech & AI Tools")
 MIN_FOLLOWERS = int(os.getenv("MIN_FOLLOWERS", 5000))

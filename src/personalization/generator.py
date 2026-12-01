@@ -27,7 +27,9 @@ def count_words(text: str) -> int:
 def call_gemini(user_prompt: str, api_key: str = GEMINI_API_KEY, max_retries: int = 3) -> Optional[Dict]:
     """Call Google Gemini API with system instructions, JSON response mode, and retry backoff."""
     if not api_key:
-        raise ValueError("GEMINI_API_KEY is not configured in .env")
+        # No key configured (e.g. fresh cloud deploy): let the caller use the offline fallback.
+        logger.warning("GEMINI_API_KEY is not configured; using offline fallback synthesis.")
+        return None
 
     headers = {"Content-Type": "application/json"}
     params = {"key": api_key}
