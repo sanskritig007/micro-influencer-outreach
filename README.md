@@ -3,8 +3,18 @@
 An automated end-to-end intelligence and outreach pipeline designed to discover, qualify, enrich, and contact Tech & AI micro-influencers. Built with a focus on audit transparency, zero-hallucination contact enrichment, guardrailed LLM personalization, and idempotent dispatch safety.
 
 ---
-> **Direct Video Link:** [https://drive.google.com/file/d/1JpQRVPDrk6r8gLtfwIgz4waeCLRd6rOG/view?usp=sharing](https://drive.google.com/file/d/1JpQRVPDrk6r8gLtfwIgz4waeCLRd6rOG/view?usp=sharing)
-> 
+
+## Quick Links
+
+| Resource | Link |
+| :--- | :--- |
+| Live Deployed App | [https://edxso-influencer.streamlit.app/](https://edxso-influencer.streamlit.app/) |
+| Video Demo Walkthrough | [Google Drive](https://drive.google.com/file/d/1JpQRVPDrk6r8gLtfwIgz4waeCLRd6rOG/view?usp=sharing) |
+| Source Code | [GitHub](https://github.com/sanskritig007/micro-influencer-outreach) |
+
+> The deployed app runs in Simulation Mode by default, so no real emails are sent from the live demo.
+
+---
 
 
 ## 1. System Architecture & Pipeline Flow
